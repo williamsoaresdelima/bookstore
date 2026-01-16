@@ -1,0 +1,7 @@
+@if (messages().length) {
+  <ul class="errors" aria-live="polite">
+    @for (msg of messages(); track msg) {
+      <li>{{ msg }}</li>
+    }
+  </ul>
+}

@@ -1,0 +1,167 @@
+.header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 70ch;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 280px;
+}
+
+label {
+  font-weight: 600;
+}
+
+.empty {
+  margin: 1rem 0;
+  color: #475569;
+}
+
+.summary {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.summary-card {
+  background:  linear-gradient(90deg, #1e3a8a, #4f46e5);
+  color: #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.6);
+}
+
+.summary-label {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-top: 0.15rem;
+}
+
+.summary-hint {
+  margin: 0.2rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.groups {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.author-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.author-name {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.books {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.book-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.35);
+}
+
+.book-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.book-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.book-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.book-meta {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.book-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.subjects {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.subjects-label {
+  font-weight: 600;
+}
+
+.subjects-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.subjects-empty {
+  color: #94a3b8;
+}

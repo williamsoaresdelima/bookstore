@@ -1,0 +1,11 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.label {
+  font-size: 0.95rem;
+  color: #334155;
+}

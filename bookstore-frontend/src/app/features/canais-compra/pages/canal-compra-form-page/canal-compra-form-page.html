@@ -1,0 +1,28 @@
+<section class="app-page-header">
+  <div class="app-page-heading">
+    <h1 class="app-page-title">{{ isEdit() ? 'Editar canal' : 'Novo canal' }}</h1>
+    <p class="app-page-subtitle">Cadastro de canais de compra</p>
+  </div>
+</section>
+
+<p-card>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input
+        id="nome"
+        type="text"
+        pInputText
+        formControlName="nome"
+        [attr.aria-invalid]="form.controls.nome.invalid && form.controls.nome.touched"
+      />
+      <app-field-errors [control]="form.controls.nome" />
+    </div>
+
+    <div class="buttons">
+      <a pButton label="Cancelar" class="p-button-secondary" routerLink="/canais-compra"></a>
+      <button pButton type="submit" [disabled]="saving()" label="Salvar" icon="pi pi-save"></button>
+    </div>
+  </form>
+</p-card>

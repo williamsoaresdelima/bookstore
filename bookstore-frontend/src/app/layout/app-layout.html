@@ -1,0 +1,18 @@
+<a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+<p-toast position="top-right" ariaLive="polite"></p-toast>
+
+<p-confirmDialog />
+
+<p-menubar [model]="items" styleClass="app-menubar">
+  <ng-template #start>
+    <a class="brand mx-5" routerLink="/livros" aria-label="Ir para Livros">
+      <i class="pi pi-bookmark-fill" aria-hidden="true"></i>
+      <span class="brand-text">Bookstore</span>
+    </a>
+  </ng-template>
+</p-menubar>
+
+<main id="main" class="page">
+  <router-outlet />
+</main>

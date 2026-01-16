@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Data\ReportBookAuthorDto.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Report.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" />
+    <PackageReference Include="ReportViewerCore.WinForms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Report.rdlc" />
+  </ItemGroup>
+
+</Project>

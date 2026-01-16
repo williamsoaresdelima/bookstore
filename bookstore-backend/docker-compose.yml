@@ -1,0 +1,20 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: bookstore-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: "Oracle123!"
+      APP_USER: "bookstore"
+      APP_USER_PASSWORD: "Bookstore123!"
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+volumes:
+  oracle_data:

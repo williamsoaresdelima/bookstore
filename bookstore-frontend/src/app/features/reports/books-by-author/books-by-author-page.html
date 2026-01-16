@@ -1,0 +1,101 @@
+<section class="app-page-header">
+  <div class="app-page-heading">
+    <h1 class="app-page-title">Relatório: Livros por Autor</h1>
+    <p class="app-page-subtitle">Agrupado por autor (considera múltiplos autores por livro)</p>
+  </div>
+</section>
+
+<p-card>
+  <div class="filters" role="form" aria-label="Filtros do relatório">
+    <div class="field">
+      <label for="autor">Autor</label>
+      <p-select
+        inputId="autor"
+        [options]="autorOptions()"
+        [formControl]="autorId"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Selecione um autor"
+        aria-label="Filtro de autor"
+      />
+    </div>
+
+    <div class="filter-actions">
+      <p-button label="Atualizar" icon="pi pi-refresh" (onClick)="refresh()" aria-label="Atualizar relatório" />
+    </div>
+  </div>
+</p-card>
+
+@if (!loading() && hasData()) {
+  <section class="summary" aria-label="Resumo do relatório">
+    <div class="summary-card">
+      <div class="summary-label">Autores</div>
+      <div class="summary-value">{{ totals().authors }}</div>
+      <p class="summary-hint">com livros listados</p>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Livros</div>
+      <div class="summary-value">{{ totals().books }}</div>
+      <p class="summary-hint">total no agrupamento</p>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Assuntos</div>
+      <div class="summary-value">{{ totals().subjects }}</div>
+      <p class="summary-hint">assuntos únicos</p>
+    </div>
+  </section>
+}
+
+@if (loading()) {
+  <app-page-loading label="Carregando relatório..." />
+} @else {
+  @if (!hasData()) {
+    <p class="empty">Nenhum dado encontrado.</p>
+  } @else {
+    <div class="groups" aria-live="polite">
+      @for (author of data(); track author.autorId) {
+        <p-card>
+          <ng-template pTemplate="title">
+            <div class="author-header">
+              <span class="author-name">{{ author.autorNome }}</span>
+              <p-tag
+                severity="info"
+                [value]="author.livros.length === 1 ? '1 livro' : author.livros.length + ' livros'"
+                aria-label="Quantidade de livros"
+              />
+            </div>
+          </ng-template>
+
+          <div class="books">
+            @for (book of author.livros; track book.livroId) {
+              <article class="book-card" aria-label="Livro {{ book.livroTitulo }}">
+                <div class="book-head">
+                  <div class="book-title-block">
+                    <div class="book-title">{{ book.livroTitulo }}</div>
+                    <div class="book-meta">{{ book.livroEditora }}</div>
+                  </div>
+                  <div class="book-badges" aria-label="Metadados do livro">
+                    <p-tag icon="pi pi-hashtag" severity="secondary" [value]="'Edição ' + book.livroEdicao" />
+                    <p-tag icon="pi pi-calendar" severity="info" [value]="book.livroAnoPublicacao" />
+                  </div>
+                </div>
+                <div class="subjects">
+                  <span class="subjects-label">Assuntos:</span>
+                  <div class="subjects-tags" role="list">
+                    @if (book.assuntos.length) {
+                      @for (s of book.assuntos; track s.assuntoId) {
+                        <p-tag role="listitem" severity="secondary" [value]="s.assuntoDescricao" />
+                      }
+                    } @else {
+                      <span class="subjects-empty">Nenhum</span>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </p-card>
+      }
+    </div>
+  }
+}

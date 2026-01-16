@@ -1,0 +1,129 @@
+@if (loading()) {
+  <app-page-loading label="Carregando..." />
+} @else {
+  <section class="app-page-header">
+    <div class="app-page-heading">
+      <h1 class="app-page-title">{{ isEdit() ? 'Editar livro' : 'Novo livro' }}</h1>
+      <p class="app-page-subtitle">Cadastro de livros</p>
+    </div>
+  </section>
+
+  <p-card>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <div class="field">
+          <label for="titulo">Título</label>
+          <input
+            id="titulo"
+            type="text"
+            pInputText
+            formControlName="titulo"
+            autocomplete="off"
+            [attr.aria-invalid]="form.controls.titulo.invalid && form.controls.titulo.touched"
+          />
+          <app-field-errors [control]="form.controls.titulo" />
+        </div>
+
+        <div class="field">
+          <label for="editora">Editora</label>
+          <input
+            id="editora"
+            type="text"
+            pInputText
+            formControlName="editora"
+            autocomplete="organization"
+            [attr.aria-invalid]="form.controls.editora.invalid && form.controls.editora.touched"
+          />
+          <app-field-errors [control]="form.controls.editora" />
+        </div>
+
+        <div class="field">
+          <label for="edicao">Edição</label>
+          <p-inputNumber
+            inputId="edicao"
+            formControlName="edicao"
+            [min]="1"
+            [useGrouping]="false"
+            [attr.aria-invalid]="form.controls.edicao.invalid && form.controls.edicao.touched"
+          />
+          <app-field-errors [control]="form.controls.edicao" />
+        </div>
+
+        <div class="field">
+          <label for="ano">Ano de publicação</label>
+          <input
+            id="ano"
+            type="text"
+            pInputText
+            formControlName="anoPublicacao"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="YYYY"
+            [attr.aria-invalid]="form.controls.anoPublicacao.invalid && form.controls.anoPublicacao.touched"
+          />
+          <app-field-errors [control]="form.controls.anoPublicacao" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label id="autores-label" for="autores">Autores</label>
+          <p-multiSelect
+            inputId="autores"
+            ariaLabelledBy="autores-label"
+            formControlName="autorIds"
+            [options]="autorOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [filter]="true"
+            defaultLabel="Selecione autores"
+            [display]="'chip'"
+          />
+          <app-field-errors [control]="form.controls.autorIds" />
+        </div>
+
+        <div class="field">
+          <label id="assuntos-label" for="assuntos">Assuntos</label>
+          <p-multiSelect
+            inputId="assuntos"
+            ariaLabelledBy="assuntos-label"
+            formControlName="assuntoIds"
+            [options]="assuntoOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [filter]="true"
+            defaultLabel="Selecione assuntos"
+            [display]="'chip'"
+          />
+          <app-field-errors [control]="form.controls.assuntoIds" />
+        </div>
+      </div>
+
+      <section class="prices">
+        <h2 class="prices-title">Preços por canal de compra</h2>
+
+        <div class="prices-grid" formArrayName="precos">
+          @for (canal of canais(); track canal.codCanal) {
+            <div class="price-row" [formGroupName]="$index">
+              <div class="price-label">{{ canal.nome }}</div>
+              <p-inputNumber
+                inputId="preco-{{ canal.codCanal }}"
+                formControlName="preco"
+                mode="currency"
+                currency="BRL"
+                locale="pt-BR"
+                [min]="0"
+              />
+            </div>
+          }
+        </div>
+      </section>
+
+      <div class="buttons">
+        <a pButton label="Cancelar" class="p-button-secondary" routerLink="/livros"></a>
+        <button pButton type="submit" [disabled]="saving()" label="Salvar" icon="pi pi-save"></button>
+      </div>
+    </form>
+  </p-card>
+}

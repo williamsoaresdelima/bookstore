@@ -1,0 +1,78 @@
+<section class="app-page-header">
+  <div class="app-page-heading">
+    <h1 class="app-page-title">Assuntos</h1>
+    <p class="app-page-subtitle">Cadastro de assuntos</p>
+  </div>
+  <div class="app-page-actions">
+    <p-button label="Novo assunto" icon="pi pi-plus" (onClick)="navigateNew()" />
+  </div>
+</section>
+
+<p-card styleClass="app-surface-card app-table-card">
+  <p-table [value]="items()" dataKey="codAs" [loading]="loading()" [tableStyle]="{ 'min-width': '30rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Descrição</th>
+        <th style="width: 8rem">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="loadingbody">
+      @for (row of skeletonRows; track $index; let rowIndex = $index) {
+        <tr>
+          <td><p-skeleton height="1.2rem" width="16rem" ariaLabel="Carregando descrição {{ rowIndex + 1 }}" /></td>
+          <td class="actions">
+            <p-skeleton shape="circle" size="2.25rem" ariaLabel="Carregando ações {{ rowIndex + 1 }}" />
+            <p-skeleton shape="circle" size="2.25rem" ariaLabel="Carregando ações {{ rowIndex + 1 }}" />
+          </td>
+        </tr>
+      }
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>{{ row.descricao }}</td>
+        <td class="actions">
+          <p-button
+            icon="pi pi-pencil"
+            severity="secondary"
+            text
+            rounded
+            styleClass="app-icon-action"
+            ariaLabel="Editar assunto"
+            pTooltip="Editar assunto"
+            tooltipPosition="top"
+            (onClick)="navigateEdit(row.codAs)"
+          />
+          <p-button
+            icon="pi pi-trash"
+            severity="danger"
+            text
+            rounded
+            styleClass="app-icon-action"
+            ariaLabel="Excluir assunto"
+            pTooltip="Excluir assunto"
+            tooltipPosition="top"
+            (onClick)="confirmDelete(row)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      @if (!loading()) {
+        <tr>
+          <td colspan="2">Nenhum assunto encontrado.</td>
+        </tr>
+      }
+    </ng-template>
+  </p-table>
+
+  <p-paginator
+    [rows]="pageSize()"
+    [totalRecords]="totalCount()"
+    [first]="(page() - 1) * pageSize()"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    (onPageChange)="onPageChange($event)"
+  />
+</p-card>

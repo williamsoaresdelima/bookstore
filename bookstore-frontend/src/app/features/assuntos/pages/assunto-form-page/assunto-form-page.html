@@ -1,0 +1,28 @@
+<section class="app-page-header">
+  <div class="app-page-heading">
+    <h1 class="app-page-title">{{ isEdit() ? 'Editar assunto' : 'Novo assunto' }}</h1>
+    <p class="app-page-subtitle">Cadastro de assuntos</p>
+  </div>
+</section>
+
+<p-card>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="descricao">Descrição</label>
+      <input
+        id="descricao"
+        type="text"
+        pInputText
+        formControlName="descricao"
+        [attr.aria-invalid]="form.controls.descricao.invalid && form.controls.descricao.touched"
+      />
+      <app-field-errors [control]="form.controls.descricao" />
+    </div>
+
+    <div class="buttons">
+      <a pButton label="Cancelar" class="p-button-secondary" routerLink="/assuntos"></a>
+      <button pButton type="submit" [disabled]="saving()" label="Salvar" icon="pi pi-save"></button>
+    </div>
+  </form>
+</p-card>
